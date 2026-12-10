@@ -616,6 +616,55 @@ html.js-reveal .cmp.is-visible .cmp-check path {
   transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(250ms + var(--i) * 70ms);
 }
 
+/* Comparison, narrow screens: feature on its own line, the three answers in
+   a 3-column row beneath, under a header that sticks below the nav (h-14). */
+.cmpm { font-size: 14px; }
+.cmpm-head, .cmpm-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0.5rem; }
+.cmpm-head {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 2;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(16px);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+}
+.cmpm-head > span { display: flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.cmpm-head-own { color: var(--color-fg); font-weight: 600; }
+.cmpm-group {
+  padding: 1.25rem 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.cmpm-row { row-gap: 0.45rem; padding: 0.8rem 0; border-bottom: 1px solid var(--color-border); }
+.cmpm-row:last-child { border-bottom: 0; }
+.cmpm-feature { grid-column: 1 / -1; color: var(--color-fg); line-height: 1.35; }
+.cmpm-cell {
+  display: grid;
+  place-items: center;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-md, 0.5rem);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+.cmpm-cell-own {
+  background: color-mix(in oklch, var(--color-accent) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--color-accent) 22%, transparent);
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.cmpm-cell.is-no { color: var(--color-muted-dim); }
+
 /* Page aura: a soft accent glow behind a page's heading. */
 .has-aura { position: relative; isolation: isolate; }
 .has-aura::before {

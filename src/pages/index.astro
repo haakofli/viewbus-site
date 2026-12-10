@@ -450,32 +450,38 @@ const yes = "M20 6 9 17l-5-5";
       )); })()}
     </div>
 
-    <!-- Narrow: a table this wide would hide the two columns you're comparing
-         against, so each row unrolls into a labelled list. Kept borderless —
-         nesting tinted boxes inside cards reads as clutter at this width. -->
-    <ul class="reveal sm:hidden border-t border-[var(--color-border)]">
-      {comparison.map((row) => (
-        <li class="border-b border-[var(--color-border)] py-5">
-          <p class="font-medium leading-snug text-[var(--color-fg)]">{row.feature}</p>
-          <dl class="mt-3 flex flex-col gap-2 text-sm">
-            {[
-              { label: "viewbus", value: row.viewbus, own: true },
-              { label: "Service Bus Explorer", value: row.sbe, own: false },
-              { label: "Azure Portal", value: row.portal, own: false },
-            ].map(({ label, value, own }) => (
-              <div class="flex items-baseline justify-between gap-4">
-                <dt class:list={[own ? "font-medium text-[var(--color-fg)]" : "text-[var(--color-muted)]"]}>{label}</dt>
-                <dd class:list={["shrink-0 text-right", value === false && "text-[var(--color-muted-dim)]"]}>
+    <!-- Narrow: the same three columns, compacted. Each feature is one line of
+         text with its three answers on a row beneath it, under a header that
+         sticks below the nav, so you can scan straight down a column instead
+         of re-reading three labels per feature. -->
+    <div class="reveal cmpm sm:hidden" role="table" aria-label="Feature comparison of viewbus, Service Bus Explorer, and the Azure Portal">
+      <div class="cmpm-head" role="row">
+        <span role="columnheader" class="cmpm-head-own"><LogoMark variant="color" width={16} height={14} /> viewbus</span>
+        <span role="columnheader"><span aria-hidden="true">SB Explorer</span><span class="sr-only">Service Bus Explorer</span></span>
+        <span role="columnheader">Azure Portal</span>
+      </div>
+      {comparisonGroups.map((g) => (
+        <div role="rowgroup">
+          <p class="cmpm-group" role="row"><span role="rowheader">{g.name}</span></p>
+          {g.rows.map((row) => (
+            <div class="cmpm-row" role="row">
+              <span role="rowheader" class="cmpm-feature">{row.feature}</span>
+              {([row.viewbus, row.sbe, row.portal] as Cell[]).map((value, col) => (
+                <span
+                  role="cell"
+                  class:list={["cmpm-cell", col === 0 && "cmpm-cell-own", value === false && "is-no"]}
+                  aria-label={value === false ? "No" : undefined}
+                >
                   {value === true ? (
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="inline-block translate-y-0.5" role="img" aria-label="Yes"><path d={yes} /></svg>
-                  ) : value === false ? <span aria-label="No">—</span> : <span class={own ? "font-medium text-[var(--color-fg)]" : "text-[var(--color-muted)]"}>{value}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </li>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d={yes} /></svg>
+                  ) : value === false ? "—" : value}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
 
     <p class="reveal mt-10 flex flex-col items-center justify-center gap-x-8 gap-y-2 text-center text-sm sm:flex-row">
       <a href="/why-viewbus/" class="text-[var(--color-accent)] hover:underline">
