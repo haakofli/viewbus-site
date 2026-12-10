@@ -450,37 +450,55 @@ const yes = "M20 6 9 17l-5-5";
       )); })()}
     </div>
 
-    <!-- Narrow: the same three columns, compacted. Each feature is one line of
-         text with its three answers on a row beneath it, under a header that
-         sticks below the nav, so you can scan straight down a column instead
-         of re-reading three labels per feature. -->
+    <!-- Narrow: a real mini table. One line per feature with three narrow
+         mark columns; where a tool only partly does it, the column shows a
+         half mark and the specifics go in a muted note under the feature. -->
     <div class="reveal cmpm sm:hidden" role="table" aria-label="Feature comparison of viewbus, Service Bus Explorer, and the Azure Portal">
-      <div class="cmpm-head" role="row">
-        <span role="columnheader" class="cmpm-head-own"><LogoMark variant="color" width={16} height={14} /> viewbus</span>
-        <span role="columnheader"><span aria-hidden="true">SB Explorer</span><span class="sr-only">Service Bus Explorer</span></span>
-        <span role="columnheader">Azure Portal</span>
+      <div class="cmpm-row cmpm-head" role="row">
+        <span role="columnheader" class="cmpm-feature"><span class="sr-only">Feature</span></span>
+        <span role="columnheader" class="cmpm-head-own">viewbus</span>
+        <span role="columnheader"><span aria-hidden="true">SBE</span><span class="sr-only">Service Bus Explorer</span></span>
+        <span role="columnheader">Portal</span>
       </div>
       {comparisonGroups.map((g) => (
         <div role="rowgroup">
           <p class="cmpm-group" role="row"><span role="rowheader">{g.name}</span></p>
-          {g.rows.map((row) => (
-            <div class="cmpm-row" role="row">
-              <span role="rowheader" class="cmpm-feature">{row.feature}</span>
-              {([row.viewbus, row.sbe, row.portal] as Cell[]).map((value, col) => (
-                <span
-                  role="cell"
-                  class:list={["cmpm-cell", col === 0 && "cmpm-cell-own", value === false && "is-no"]}
-                  aria-label={value === false ? "No" : undefined}
-                >
-                  {value === true ? (
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d={yes} /></svg>
-                  ) : value === false ? "—" : value}
+          {g.rows.map((row) => {
+            const cells = [row.viewbus, row.sbe, row.portal] as Cell[];
+            const shared = typeof row.viewbus === "string" && cells.every((c) => c === row.viewbus);
+            const notes = shared ? [] : ([["SBE", row.sbe], ["Portal", row.portal]] as [string, Cell][]).filter(([, v]) => typeof v === "string");
+            return (
+              <div class="cmpm-row" role="row">
+                <span role="rowheader" class="cmpm-feature">
+                  {row.feature}
+                  {notes.length > 0 && (
+                    <span class="cmpm-note">{notes.length === 2 && notes[0][1] === notes[1][1] ? `Both: ${notes[0][1]}` : notes.map(([k, v]) => `${k}: ${v}`).join(" · ")}</span>
+                  )}
                 </span>
-              ))}
-            </div>
-          ))}
+                {cells.map((value, col) => (
+                  <span
+                    role="cell"
+                    class:list={["cmpm-cell", col === 0 && "cmpm-cell-own", value === false && "is-no"]}
+                    aria-label={value === false ? "No" : typeof value === "string" ? value : undefined}
+                  >
+                    {value === true ? (
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d={yes} /></svg>
+                    ) : value === false ? "—" : shared ? <span class="cmpm-text">{value}</span> : (
+                      <svg viewBox="0 0 16 16" width="13" height="13" class="cmpm-part" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" /></svg>
+                    )}
+                  </span>
+                ))}
+              </div>
+            );
+          })}
         </div>
       ))}
+      <p class="cmpm-key" aria-hidden="true">
+        <span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d={yes} /></svg> Yes</span>
+        <span><svg viewBox="0 0 16 16" width="11" height="11" class="cmpm-part"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" /></svg> Partly</span>
+        <span>— No</span>
+        <span>SBE = Service Bus Explorer</span>
+      </p>
     </div>
 
     <p class="reveal mt-10 flex flex-col items-center justify-center gap-x-8 gap-y-2 text-center text-sm sm:flex-row">
