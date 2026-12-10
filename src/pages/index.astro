@@ -101,22 +101,24 @@ const featureRequestNewUrl =
 
 type Cell = true | false | string;
 type CompareRow = { feature: string; short: string; viewbus: Cell; sbe: Cell; portal: Cell };
-// Portal claims checked against Microsoft Learn (2026-11): its Service Bus
-// Explorer can resend dead letters (as copies) but not edit them, and dead-
-// letter alerting there means building an Azure Monitor alert rule.
+// Portal claims checked against Microsoft Learn (2026-12): its Service Bus
+// Explorer resends a copy and lets you edit content and properties first (no
+// diff), and dead-letter alerting there means building an Azure Monitor alert
+// rule. viewbus searches bodies inside one entity at a time (the query bar);
+// there is no cross-queue body search, so don't claim one.
 const comparisonGroups: { name: string; rows: CompareRow[] }[] = [
   {
     name: "Everyday",
     rows: [
       { feature: "Native app for Mac & Windows", short: "Mac & Windows app", viewbus: true, sbe: "Windows only", portal: "In-browser" },
-      { feature: "Search message bodies across queues, topics & subscriptions", short: "Search message bodies", viewbus: true, sbe: false, portal: false },
+      { feature: "Search inside message bodies", short: "Search message bodies", viewbus: true, sbe: false, portal: false },
       { feature: "System-wide search hotkey, even from the tray", short: "Global search hotkey", viewbus: true, sbe: false, portal: false },
     ],
   },
   {
     name: "Dead letters",
     rows: [
-      { feature: "Edit before resending, with a side-by-side diff", short: "Edit before resend", viewbus: true, sbe: "Limited", portal: "Resend only" },
+      { feature: "Edit before resending, with a side-by-side diff", short: "Edit before resend", viewbus: true, sbe: "Limited", portal: "Edit, no diff" },
       { feature: "Bulk resend & delete by reason, resumable", short: "Bulk resend by reason", viewbus: true, sbe: "Selected only", portal: "Selected only" },
     ],
   },
@@ -411,7 +413,7 @@ const yes = "M20 6 9 17l-5-5";
       <span class="tt-quiet">Honestly.</span>
     </h2>
     <p class="reveal text-[var(--color-muted)] mb-10 md:mb-14 max-w-2xl mx-auto text-center leading-relaxed">
-      The classic <span class="text-[var(--color-fg)]">Service Bus Explorer</span> is Windows-only, and the Azure Portal can't search message bodies across queues. Here's where viewbus fits — and where the others still win.
+      The classic <span class="text-[var(--color-fg)]">Service Bus Explorer</span> is Windows-only, and the Azure Portal can't search inside message bodies. Here's where viewbus fits — and where the others still win.
     </p>
 
     <!-- Wide: an ARIA grid rather than a <table>, so the viewbus column can be
