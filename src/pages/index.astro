@@ -100,39 +100,41 @@ const featureRequestNewUrl =
   "https://github.com/haakofli/viewbus-site/issues/new?template=feature_request.md";
 
 type Cell = true | false | string;
-type CompareRow = { feature: string; viewbus: Cell; sbe: Cell; portal: Cell };
-// Portal claims checked against Microsoft Learn (2026-11): its Service Bus
-// Explorer can resend dead letters (as copies) but not edit them, and dead-
-// letter alerting there means building an Azure Monitor alert rule.
+type CompareRow = { feature: string; short: string; viewbus: Cell; sbe: Cell; portal: Cell };
+// Portal claims checked against Microsoft Learn (2026-12): its Service Bus
+// Explorer resends a copy and lets you edit content and properties first (no
+// diff), and dead-letter alerting there means building an Azure Monitor alert
+// rule. viewbus searches bodies inside one entity at a time (the query bar);
+// there is no cross-queue body search, so don't claim one.
 const comparisonGroups: { name: string; rows: CompareRow[] }[] = [
   {
     name: "Everyday",
     rows: [
-      { feature: "Native app for Mac & Windows", viewbus: true, sbe: "Windows only", portal: "In-browser" },
-      { feature: "Search message bodies across queues, topics & subscriptions", viewbus: true, sbe: false, portal: false },
-      { feature: "System-wide search hotkey, even from the tray", viewbus: true, sbe: false, portal: false },
+      { feature: "Native app for Mac & Windows", short: "Mac & Windows app", viewbus: true, sbe: "Windows only", portal: "In-browser" },
+      { feature: "Search inside message bodies", short: "Search message bodies", viewbus: true, sbe: false, portal: false },
+      { feature: "System-wide search hotkey, even from the tray", short: "Global search hotkey", viewbus: true, sbe: false, portal: false },
     ],
   },
   {
     name: "Dead letters",
     rows: [
-      { feature: "Edit before resending, with a side-by-side diff", viewbus: true, sbe: "Limited", portal: "Resend only" },
-      { feature: "Bulk resend & delete by reason, resumable", viewbus: true, sbe: "Selected only", portal: "Selected only" },
+      { feature: "Edit before resending, with a side-by-side diff", short: "Edit before resend", viewbus: true, sbe: "Limited", portal: "Edit, no diff" },
+      { feature: "Bulk resend & delete by reason, resumable", short: "Bulk resend by reason", viewbus: true, sbe: "Selected only", portal: "Selected only" },
     ],
   },
   {
     name: "Watching",
     rows: [
-      { feature: "Dead-letter alerts to desktop, Slack, Discord & webhooks", viewbus: true, sbe: false, portal: "Via Azure Monitor" },
-      { feature: "Dead-letter & active history per queue", viewbus: true, sbe: false, portal: "Metrics charts" },
-      { feature: "AI assistant access (MCP server)", viewbus: true, sbe: false, portal: false },
+      { feature: "Dead-letter alerts to desktop, Slack, Discord & webhooks", short: "Dead-letter alerts", viewbus: true, sbe: false, portal: "Via Azure Monitor" },
+      { feature: "Dead-letter & active history per queue", short: "Queue history", viewbus: true, sbe: false, portal: "Metrics charts" },
+      { feature: "AI assistant access (MCP server)", short: "AI access (MCP)", viewbus: true, sbe: false, portal: false },
     ],
   },
   {
     name: "Coverage",
     rows: [
-      { feature: "Event Hubs, Relay & Notification Hubs", viewbus: false, sbe: true, portal: true },
-      { feature: "Price", viewbus: "Free", sbe: "Free", portal: "Free" },
+      { feature: "Event Hubs, Relay & Notification Hubs", short: "Event Hubs & Relay", viewbus: false, sbe: true, portal: true },
+      { feature: "Price", short: "Free", viewbus: "Free", sbe: "Free", portal: "Free" },
     ],
   },
 ];
@@ -411,7 +413,7 @@ const yes = "M20 6 9 17l-5-5";
       <span class="tt-quiet">Honestly.</span>
     </h2>
     <p class="reveal text-[var(--color-muted)] mb-10 md:mb-14 max-w-2xl mx-auto text-center leading-relaxed">
-      The classic <span class="text-[var(--color-fg)]">Service Bus Explorer</span> is Windows-only, and the Azure Portal can't search message bodies across queues. Here's where viewbus fits — and where the others still win.
+      The classic <span class="text-[var(--color-fg)]">Service Bus Explorer</span> is Windows-only, and the Azure Portal can't search inside message bodies. Here's where viewbus fits — and where the others still win.
     </p>
 
     <!-- Wide: an ARIA grid rather than a <table>, so the viewbus column can be
@@ -450,32 +452,40 @@ const yes = "M20 6 9 17l-5-5";
       )); })()}
     </div>
 
-    <!-- Narrow: a table this wide would hide the two columns you're comparing
-         against, so each row unrolls into a labelled list. Kept borderless —
-         nesting tinted boxes inside cards reads as clutter at this width. -->
-    <ul class="reveal sm:hidden border-t border-[var(--color-border)]">
-      {comparison.map((row) => (
-        <li class="border-b border-[var(--color-border)] py-5">
-          <p class="font-medium leading-snug text-[var(--color-fg)]">{row.feature}</p>
-          <dl class="mt-3 flex flex-col gap-2 text-sm">
-            {[
-              { label: "viewbus", value: row.viewbus, own: true },
-              { label: "Service Bus Explorer", value: row.sbe, own: false },
-              { label: "Azure Portal", value: row.portal, own: false },
-            ].map(({ label, value, own }) => (
-              <div class="flex items-baseline justify-between gap-4">
-                <dt class:list={[own ? "font-medium text-[var(--color-fg)]" : "text-[var(--color-muted)]"]}>{label}</dt>
-                <dd class:list={["shrink-0 text-right", value === false && "text-[var(--color-muted-dim)]"]}>
-                  {value === true ? (
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-success)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="inline-block translate-y-0.5" role="img" aria-label="Yes"><path d={yes} /></svg>
-                  ) : value === false ? <span aria-label="No">—</span> : <span class={own ? "font-medium text-[var(--color-fg)]" : "text-[var(--color-muted)]"}>{value}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </li>
+    <!-- Narrow: a glanceable mini table. Short feature names and marks only,
+         one line per row; the full feature name and the detail behind a
+         half mark live in the title / aria-label, not on screen. The Price
+         row is left out: every tool is free, which the wide grid says. -->
+    <div class="reveal cmpm sm:hidden" role="table" aria-label="Feature comparison of viewbus, Service Bus Explorer, and the Azure Portal">
+      <div class="cmpm-row cmpm-head" role="row">
+        <span role="columnheader"><span class="sr-only">Feature</span></span>
+        <span role="columnheader" class="cmpm-own">viewbus</span>
+        <span role="columnheader" title="Service Bus Explorer"><span aria-hidden="true">SBE</span><span class="sr-only">Service Bus Explorer</span></span>
+        <span role="columnheader" title="Azure Portal">Portal</span>
+      </div>
+      {comparison.filter((row) => row.feature !== "Price").map((row) => (
+        <div class="cmpm-row" role="row">
+          <span role="rowheader" class="cmpm-feature" title={row.feature}><span aria-hidden="true">{row.short}</span><span class="sr-only">{row.feature}</span></span>
+          {([row.viewbus, row.sbe, row.portal] as Cell[]).map((value, col) => (
+            <span
+              role="cell"
+              class:list={["cmpm-cell", col === 0 && "cmpm-own"]}
+              title={typeof value === "string" ? value : undefined}
+              aria-label={value === true ? "Yes" : value === false ? "No" : value}
+            >
+              {value === true ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-success)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={yes} /></svg>
+              ) : value === false ? (
+                <span class="cmpm-no" aria-hidden="true"></span>
+              ) : (
+                <span class="cmpm-part" aria-hidden="true"></span>
+              )}
+            </span>
+          ))}
+        </div>
       ))}
-    </ul>
+      <p class="cmpm-key" aria-hidden="true"><span class="cmpm-part"></span> partly</p>
+    </div>
 
     <p class="reveal mt-10 flex flex-col items-center justify-center gap-x-8 gap-y-2 text-center text-sm sm:flex-row">
       <a href="/why-viewbus/" class="text-[var(--color-accent)] hover:underline">

@@ -616,6 +616,39 @@ html.js-reveal .cmp.is-visible .cmp-check path {
   transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(250ms + var(--i) * 70ms);
 }
 
+/* Comparison, narrow screens: glanceable mini table. Short name + three
+   mark columns, one line per row. Short enough to fit one screen, so no sticky header. */
+.cmpm { font-size: 15px; }
+.cmpm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 3.5rem);
+  align-items: stretch;
+}
+.cmpm-row + .cmpm-row { border-top: 1px solid var(--color-border); }
+.cmpm-head {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+}
+.cmpm-head > span { padding: 0.7rem 0 0.6rem; }
+.cmpm-feature { padding: 0.95rem 0.5rem 0.95rem 0; color: var(--color-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmpm-cell { display: grid; place-items: center; }
+.cmpm-own { background: color-mix(in oklch, var(--color-accent) 10%, transparent); color: var(--color-fg); font-weight: 600; }
+.cmpm-head .cmpm-own { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.cmpm-row:last-of-type .cmpm-own { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.cmpm-no { width: 10px; height: 2px; border-radius: 1px; background: var(--color-muted-dim); opacity: 0.7; }
+.cmpm-part {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.75px solid var(--color-muted);
+  background: linear-gradient(90deg, transparent 50%, var(--color-muted) 50%);
+}
+.cmpm-key { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem; margin-top: 0.75rem; font-size: 12px; color: var(--color-muted); }
+.cmpm-key .cmpm-part { width: 10px; height: 10px; border-width: 1.5px; }
+
 /* Page aura: a soft accent glow behind a page's heading. */
 .has-aura { position: relative; isolation: isolate; }
 .has-aura::before {
