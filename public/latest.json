@@ -1,20 +1,20 @@
 {
-  "version": "1.1.1",
-  "notes": "See changelog at https://viewbus.app/changelog/1.1.1",
-  "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.1.1/ViewBus_1.1.1_x64-setup.exe",
-  "installerUrl": "https://github.com/haakofli/viewbus-site/releases/download/v1.1.1/ViewBus_1.1.1_x64-setup.exe",
+  "version": "1.2.0",
+  "notes": "See changelog at https://viewbus.app/changelog/1.2.0",
+  "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.2.0/ViewBus_1.2.0_x64-setup.exe",
+  "installerUrl": "https://github.com/haakofli/viewbus-site/releases/download/v1.2.0/ViewBus_1.2.0_x64-setup.exe",
   "platform": "windows-x64",
   "installerFormat": "nsis",
   "signed": true,
-  "publishedAt": "2026-11-27T23:28:47Z",
-  "pub_date": "2026-11-27T23:28:47Z",
+  "publishedAt": "2026-12-14T22:33:04Z",
+  "pub_date": "2026-12-14T22:33:04Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.1.1/ViewBus_1.1.1_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSjJucGxkbjZBNnNqK1A0M1luYUFIY3VZaEp6bXVFNFFRSlJnQm5mcWl6U0RreUF3WGhNbnkwK3pTZHBJSCs0ZDFwUUJ3L25hQ0E4S0tid3pLQ2tMZ2RhY3daUG1reWdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODIyMDI0CWZpbGU6Vmlld0J1c18xLjEuMV94NjQtc2V0dXAuZXhlCmhuMEZXYitDYUd0SUxhMGp4NDc5TDRneTRqWWFZeHBNcWpmcTdrT1FPQ1pScCthWFBnbU1NU2M1SzZnMzR0bzZXRHJYU0dZMkY3Z2RnS3R5QjlFQkRBPT0K"
+      "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.2.0/ViewBus_1.2.0_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSjJucGxkbjZBNnBINnZJUUswa0h4dUdEWFpGOERiNUplaDRYYWl3NVRMdnYxakRBb0ozTmhaNmt2L1Z0Q3UyQjBVREl0cVpZaUN2VllQUzRtN2ttbEptMVFxdUhBZlFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjg3NDIwCWZpbGU6Vmlld0J1c18xLjIuMF94NjQtc2V0dXAuZXhlCnlBVitTdC9WQVgvZ0FTWUhiK1UwRDNwMkUvZ010bWUzQUlWLzV0R0NINXY5bEs0U1YxdytmdndkNTNRUEhrRmVCNjZ1d21YM0Z1M3RXeUwrb3A2QUNnPT0K"
     },
     "darwin-aarch64": {
-      "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.1.1/ViewBus_1.1.1_aarch64.dmg",
+      "url": "https://github.com/haakofli/viewbus-site/releases/download/v1.2.0/ViewBus_1.2.0_aarch64.dmg",
       "signature": "unsigned-by-design: macOS uses browser-open install, not in-app updater"
     }
   }
